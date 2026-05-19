@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "/Users/dmsyudha/.gradle/daemon/8.7/dev.mobilehub.example.example-app-debug-31:/xml_network_security_config.xml.flat",
+        "source": "/Users/dmsyudha/.gradle/daemon/8.7/dev.mobilehub.example.example-app-main-33:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "dev.mobilehub.example.example-app-debug-31:/xml_network_security_config.xml.flat",
+        "source": "dev.mobilehub.example.example-app-main-33:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "/Users/dmsyudha/.gradle/daemon/8.7/dev.mobilehub.example.example-app-debug-31:/layout_activity_main.xml.flat",
+        "source": "/Users/dmsyudha/.gradle/daemon/8.7/dev.mobilehub.example.example-app-main-33:/layout/activity_main.xml"
+    }
+]

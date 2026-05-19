@@ -1,0 +1,11 @@
+R_DEF: Internal format may change without notice
+local
+id btn_flush
+id btn_purchase
+id btn_report_error
+id btn_toggle_analytics
+id btn_track_event
+id tv_log
+layout activity_main
+string app_name
+xml network_security_config
