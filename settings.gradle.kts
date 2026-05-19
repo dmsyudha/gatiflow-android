@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "mobilehub-sdk-android"
-include(":mobilehub-android")
+rootProject.name = "gatiflow-sdk-android"
+include(":gatiflow-android")
 include(":example-app")

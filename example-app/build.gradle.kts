@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "dev.mobilehub.example"
+    namespace = "dev.gatiflow.example"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "dev.mobilehub.example"
+        applicationId = "dev.gatiflow.example"
         minSdk = 21
         targetSdk = 34
         versionCode = 1
@@ -40,7 +40,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":mobilehub-android"))
+    implementation(project(":gatiflow-android"))
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
 }
