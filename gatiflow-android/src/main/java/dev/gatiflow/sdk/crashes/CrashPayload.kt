@@ -1,6 +1,10 @@
 package dev.gatiflow.sdk.crashes
 
 import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 internal data class CrashPayload(
     val title: String,
@@ -13,8 +17,12 @@ internal data class CrashPayload(
     val deviceModel: String,
     val userId: String?,
     val metadata: Map<String, String>?,
+    val occurredAt: Long = System.currentTimeMillis(),
 ) {
     fun toJson(): String {
+        val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).also {
+            it.timeZone = TimeZone.getTimeZone("UTC")
+        }
         val crashObj = JSONObject().apply {
             put("title", title)
             put("reason", reason)
@@ -28,6 +36,7 @@ internal data class CrashPayload(
             metadata?.let { map ->
                 put("metadata", JSONObject(map as Map<*, *>))
             }
+            put("occurred_at", iso.format(Date(occurredAt)))
         }
         return JSONObject().put("crash", crashObj).toString()
     }
@@ -66,6 +75,12 @@ internal data class CrashPayload(
             val metadata = metadataObj?.let { obj ->
                 obj.keys().asSequence().associateWith { obj.getString(it) }
             }
+            val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).also {
+                it.timeZone = TimeZone.getTimeZone("UTC")
+            }
+            val occurredAt = crash.optString("occurred_at").ifEmpty { null }
+                ?.let { runCatching { iso.parse(it)?.time }.getOrNull() }
+                ?: System.currentTimeMillis()
             return CrashPayload(
                 title = crash.getString("title"),
                 reason = crash.getString("reason"),
@@ -77,6 +92,7 @@ internal data class CrashPayload(
                 deviceModel = crash.getString("device_model"),
                 userId = crash.optString("user_id").ifEmpty { null },
                 metadata = metadata,
+                occurredAt = occurredAt,
             )
         }
     }
