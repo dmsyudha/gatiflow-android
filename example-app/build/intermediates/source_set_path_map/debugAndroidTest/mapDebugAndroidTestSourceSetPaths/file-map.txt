@@ -1,0 +1,4 @@
+dev.gatiflow.example.test.example-app-androidTest-0 /Users/dmsyudha/Documents/Work/imustore/sdk/android/example-app/build/generated/res/resValues/androidTest/debug
+dev.gatiflow.example.test.example-app-mergeDebugAndroidTestResources-1 /Users/dmsyudha/Documents/Work/imustore/sdk/android/example-app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+dev.gatiflow.example.test.example-app-mergeDebugAndroidTestResources-2 /Users/dmsyudha/Documents/Work/imustore/sdk/android/example-app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+dev.gatiflow.example.test.example-app-debugAndroidTest-3 /Users/dmsyudha/Documents/Work/imustore/sdk/android/example-app/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources

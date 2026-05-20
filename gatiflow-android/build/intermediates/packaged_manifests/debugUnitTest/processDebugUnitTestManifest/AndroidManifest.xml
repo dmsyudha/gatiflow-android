@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.gatiflow.sdk.test" >
+
+    <uses-sdk
+        android:minSdkVersion="21"
+        android:targetSdkVersion="21" />
+
+    <instrumentation
+        android:name="android.test.InstrumentationTestRunner"
+        android:label="Tests for dev.gatiflow.sdk.test"
+        android:targetPackage="dev.gatiflow.sdk.test" />
+
+    <!-- Required to send crash and analytics data -->
+    <uses-permission android:name="android.permission.INTERNET" /> <!-- Optional: improves session detection accuracy -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application android:debuggable="true" >
+        <uses-library android:name="android.test.runner" />
+    </application>
+
+</manifest>

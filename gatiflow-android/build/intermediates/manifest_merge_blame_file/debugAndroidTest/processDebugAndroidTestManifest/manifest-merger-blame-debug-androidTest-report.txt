@@ -1,0 +1,41 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="dev.gatiflow.sdk.test" >
+4
+5    <uses-sdk
+5-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:5:5-74
+6        android:minSdkVersion="21"
+6-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:5:15-41
+7        android:targetSdkVersion="21" />
+7-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:5:42-71
+8
+9    <instrumentation
+9-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:11:5-15:71
+10        android:name="androidx.test.runner.AndroidJUnitRunner"
+10-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:11:22-76
+11        android:functionalTest="false"
+11-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:14:22-52
+12        android:handleProfiling="false"
+12-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:13:22-53
+13        android:label="Tests for dev.gatiflow.sdk.test"
+13-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:15:22-69
+14        android:targetPackage="dev.gatiflow.sdk.test" />
+14-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:12:22-67
+15    <!-- Required to send crash and analytics data -->
+16    <uses-permission android:name="android.permission.INTERNET" /> <!-- Optional: improves session detection accuracy -->
+16-->[:gatiflow-android] /Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:8:5-67
+16-->[:gatiflow-android] /Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:8:22-64
+17    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+17-->[:gatiflow-android] /Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:11:5-79
+17-->[:gatiflow-android] /Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:11:22-76
+18
+19    <application
+19-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:7:5-9:19
+20        android:debuggable="true"
+21        android:extractNativeLibs="true" >
+22        <uses-library android:name="android.test.runner" />
+22-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:8:9-60
+22-->/Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest10619518671264748640.xml:8:23-57
+23    </application>
+24
+25</manifest>

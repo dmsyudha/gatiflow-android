@@ -1,0 +1,5 @@
+dev.gatiflow.sdk.test.gatiflow-android-androidTest-0 /Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/generated/res/resValues/androidTest/debug
+dev.gatiflow.sdk.test.gatiflow-android-mergeDebugAndroidTestResources-1 /Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+dev.gatiflow.sdk.test.gatiflow-android-mergeDebugAndroidTestResources-2 /Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+dev.gatiflow.sdk.test.gatiflow-android-debugAndroidTest-3 /Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources
+dev.gatiflow.sdk.test.gatiflow-android-debug-4 /Users/dmsyudha/Documents/Work/imustore/sdk/android/gatiflow-android/build/intermediates/packaged_res/debug/packageDebugResources
