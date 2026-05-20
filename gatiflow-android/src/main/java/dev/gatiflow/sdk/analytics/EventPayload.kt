@@ -23,12 +23,12 @@ internal object EventSerializer {
 
     fun toRequestBody(events: List<EventPayload>, session: SessionPayload): String {
         val sessionObj = JSONObject().apply {
-            put("sessionId", session.sessionId)
-            session.userId?.let { put("userId", it) }
-            put("deviceId", session.deviceId)
-            put("appVersion", session.appVersion)
-            put("osVersion", session.osVersion)
-            put("deviceModel", session.deviceModel)
+            put("session_id", session.sessionId)
+            session.userId?.let { put("user_id", it) }
+            put("device_id", session.deviceId)
+            put("app_version", session.appVersion)
+            put("os_version", session.osVersion)
+            put("device_model", session.deviceModel)
             put("country", session.country)
         }
 
@@ -36,7 +36,7 @@ internal object EventSerializer {
         events.forEach { event ->
             val obj = JSONObject().apply {
                 put("name", event.name)
-                put("occurredAt", iso8601.format(Date(event.occurredAt)))
+                put("occurred_at", iso8601.format(Date(event.occurredAt)))
                 event.properties?.let { props ->
                     put("properties", JSONObject(props as Map<*, *>))
                 }

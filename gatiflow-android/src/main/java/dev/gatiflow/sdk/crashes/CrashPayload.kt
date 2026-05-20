@@ -18,13 +18,13 @@ internal data class CrashPayload(
         val crashObj = JSONObject().apply {
             put("title", title)
             put("reason", reason)
-            exceptionType?.let { put("exceptionType", it) }
-            stackTrace?.let { put("stackTrace", it) }
-            put("appVersion", appVersion)
-            put("osVersion", osVersion)
-            put("deviceId", deviceId)
-            put("deviceModel", deviceModel)
-            userId?.let { put("userId", it) }
+            exceptionType?.let { put("exception_type", it) }
+            stackTrace?.let { put("stack_trace", it) }
+            put("app_version", appVersion)
+            put("os_version", osVersion)
+            put("device_id", deviceId)
+            put("device_model", deviceModel)
+            userId?.let { put("user_id", it) }
             metadata?.let { map ->
                 put("metadata", JSONObject(map as Map<*, *>))
             }
@@ -69,13 +69,13 @@ internal data class CrashPayload(
             return CrashPayload(
                 title = crash.getString("title"),
                 reason = crash.getString("reason"),
-                exceptionType = crash.optString("exceptionType").ifEmpty { null },
-                stackTrace = crash.optString("stackTrace").ifEmpty { null },
-                appVersion = crash.getString("appVersion"),
-                osVersion = crash.getString("osVersion"),
-                deviceId = crash.getString("deviceId"),
-                deviceModel = crash.getString("deviceModel"),
-                userId = crash.optString("userId").ifEmpty { null },
+                exceptionType = crash.optString("exception_type").ifEmpty { null },
+                stackTrace = crash.optString("stack_trace").ifEmpty { null },
+                appVersion = crash.getString("app_version"),
+                osVersion = crash.getString("os_version"),
+                deviceId = crash.getString("device_id"),
+                deviceModel = crash.getString("device_model"),
+                userId = crash.optString("user_id").ifEmpty { null },
                 metadata = metadata,
             )
         }
