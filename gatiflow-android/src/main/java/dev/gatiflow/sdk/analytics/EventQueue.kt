@@ -57,7 +57,7 @@ internal class EventQueue(
         val body = EventSerializer.toRequestBody(batch, session)
 
         http.postJson(
-            path = "/api/sdk/events",
+            path = "/sdk/v1/events",
             body = body,
             onSuccess = { Logger.d("Events flushed: ${batch.size}") },
             onFailure = { e ->

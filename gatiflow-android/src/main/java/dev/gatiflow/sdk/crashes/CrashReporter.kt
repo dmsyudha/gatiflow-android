@@ -63,7 +63,7 @@ internal class CrashReporter(
         Logger.d("Flushing ${pending.size} pending crash(es)")
         pending.forEach { json ->
             http.postJson(
-                path = "/api/sdk/crashes",
+                path = "/sdk/v1/crashes",
                 body = json,
                 onSuccess = { Logger.d("Crash reported successfully") },
                 onFailure = { e ->
@@ -85,7 +85,7 @@ internal class CrashReporter(
             metadata = metadata,
         )
         http.postJson(
-            path = "/api/sdk/crashes",
+            path = "/sdk/v1/crashes",
             body = payload.toJson(),
             onSuccess = { Logger.d("Handled exception reported") },
             onFailure = { e ->
