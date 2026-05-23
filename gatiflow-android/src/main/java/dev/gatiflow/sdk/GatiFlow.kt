@@ -1,6 +1,7 @@
 package dev.gatiflow.sdk
 
 import android.app.Application
+import android.content.pm.PackageManager
 import dev.gatiflow.sdk.analytics.Analytics
 import dev.gatiflow.sdk.core.Config
 import dev.gatiflow.sdk.core.DeviceInfo
@@ -15,7 +16,14 @@ import dev.gatiflow.sdk.services.ServiceRegistry
 /**
  * Main entry point for the GatiFlow SDK.
  *
- * ## Minimal setup (Application.onCreate):
+ * ## Zero-code setup — token from AndroidManifest (recommended):
+ * ```kotlin
+ * // Application.onCreate — token is read from AndroidManifest meta-data automatically
+ * GatiFlow.start(this)
+ * ```
+ * See README.md for how to wire the token via local.properties → manifest placeholder.
+ *
+ * ## Explicit token:
  * ```kotlin
  * GatiFlow.start(
  *     app = this,
@@ -45,6 +53,25 @@ object GatiFlow {
     private val registry = ServiceRegistry()
 
     // ── Initialization ─────────────────────────────────────────────────────
+
+    /**
+     * Zero-code init. Reads the app token from the `dev.gatiflow.APP_TOKEN` meta-data
+     * key in AndroidManifest.xml and starts the default [Crashes] + [Analytics] services.
+     *
+     * Pair this with the manifest placeholder approach in your app's build.gradle.kts
+     * so the token stays out of source code — see README for full instructions.
+     */
+    @JvmStatic
+    fun start(app: Application) =
+        startWithManifestToken(app, listOf(Crashes::class.java, Analytics::class.java))
+
+    /**
+     * Reads the token from the `dev.gatiflow.APP_TOKEN` manifest meta-data key and
+     * starts the given [services].
+     */
+    @JvmStatic
+    fun start(app: Application, services: List<Class<out GatiFlowService>>) =
+        startWithManifestToken(app, services)
 
     @JvmStatic
     fun start(
@@ -157,6 +184,33 @@ object GatiFlow {
             analyticsService?.flush()
         },
     )
+
+    // ── Manifest token helpers ─────────────────────────────────────────────
+
+    private fun startWithManifestToken(
+        app: Application,
+        services: List<Class<out GatiFlowService>>,
+    ) {
+        val token = readManifestToken(app)
+            ?: error(
+                "[GatiFlow] App token not found in AndroidManifest. " +
+                "Add <meta-data android:name=\"dev.gatiflow.APP_TOKEN\" " +
+                "android:value=\"\${gatiflowAppToken}\" /> inside your <application> tag, " +
+                "or call GatiFlow.start(app, appToken, services) to pass the token directly."
+            )
+        start(app, token, services)
+    }
+
+    private fun readManifestToken(app: Application): String? = try {
+        val info = app.packageManager.getApplicationInfo(
+            app.packageName,
+            PackageManager.GET_META_DATA,
+        )
+        info.metaData?.getString("dev.gatiflow.APP_TOKEN")?.takeIf { it.isNotBlank() }
+    } catch (e: Exception) {
+        Logger.e("Failed to read app token from AndroidManifest", e)
+        null
+    }
 
     private inline fun <T> requireInit(block: () -> T): T? {
         if (!initialized) {
