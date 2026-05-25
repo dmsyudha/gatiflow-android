@@ -5,6 +5,13 @@ import androidx.appcompat.app.AppCompatActivity
 import dev.gatiflow.example.databinding.ActivityMainBinding
 import dev.gatiflow.sdk.GatiFlow
 
+// NOTE: To enable push in a real app:
+// 1. Add `com.google.firebase:firebase-messaging` to app/build.gradle.kts.
+// 2. Place google-services.json in the app/ folder.
+// 3. Create a FirebaseMessagingService subclass that calls GatiFlow.push?.registerToken(token).
+// 4. Include PushService::class.java in GatiFlow.start(..., services = [..., PushService::class.java]).
+// See sdk/android/README.md for full instructions.
+
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -57,11 +64,27 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnToggleAnalytics.setOnClickListener {
             val analytics = GatiFlow.analytics ?: return@setOnClickListener
-            // Toggle enabled state using the label as the current state indicator
             val nowEnabled = binding.btnToggleAnalytics.text.contains("Disable")
             analytics.setEnabled(!nowEnabled)
             binding.btnToggleAnalytics.text = if (nowEnabled) "Enable Analytics" else "Disable Analytics"
             appendLog(if (nowEnabled) "Analytics disabled" else "Analytics re-enabled")
+        }
+
+        // ── Push notifications ────────────────────────────────────────────
+        // In a real app replace the demo token with the FCM token from:
+        //   FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+        //       GatiFlow.push?.registerToken(token)
+        //   }
+        binding.btnRegisterPush.setOnClickListener {
+            val demoToken = "demo_fcm_token_${System.currentTimeMillis()}"
+            GatiFlow.push?.registerToken(demoToken)
+            appendLog("✓ Push token registered (demo — replace with real FCM token)")
+        }
+
+        binding.btnUnregisterPush.setOnClickListener {
+            // In a real app pass the actual stored FCM token
+            GatiFlow.push?.unregisterToken("demo_fcm_token")
+            appendLog("✓ Push token unregistered")
         }
 
         appendLog("SDK started — user: user_demo_42")

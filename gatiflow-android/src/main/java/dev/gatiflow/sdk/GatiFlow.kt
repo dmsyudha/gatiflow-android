@@ -10,6 +10,7 @@ import dev.gatiflow.sdk.core.Logger
 import dev.gatiflow.sdk.core.SessionManager
 import dev.gatiflow.sdk.core.StorageManager
 import dev.gatiflow.sdk.crashes.Crashes
+import dev.gatiflow.sdk.push.PushService
 import dev.gatiflow.sdk.services.GatiFlowService
 import dev.gatiflow.sdk.services.ServiceRegistry
 
@@ -139,6 +140,11 @@ object GatiFlow {
     @JvmStatic
     val analytics: Analytics?
         get() = requireInit { registry.get(Analytics::class.java) }
+
+    /** Access the [PushService] to register / unregister FCM device tokens. */
+    @JvmStatic
+    val push: PushService?
+        get() = requireInit { registry.get(PushService::class.java) }
 
     // ── Identity ───────────────────────────────────────────────────────────
 
